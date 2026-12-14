@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SnapGallery - A modern photography portfolio showcasing nature, architecture, wildlife, travel, food, and technology images.">
+  <title>SnapGallery | Explore the World Through Images</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- ==================== NAVBAR ==================== -->
+  <header class="header" id="header">
+    <nav class="nav container">
+      <a href="#home" class="nav__logo" aria-label="SnapGallery home">
+        <span class="nav__logo-icon"><i class="fa-solid fa-camera-retro"></i></span>
+        <span class="nav__logo-text">Snap<span class="accent">Gallery</span></span>
+      </a>
+
+      <div class="nav__menu" id="nav-menu">
+        <ul class="nav__list">
+          <li class="nav__item"><a href="#home" class="nav__link active">Home</a></li>
+          <li class="nav__item"><a href="#gallery" class="nav__link">Gallery</a></li>
+          <li class="nav__item"><a href="#categories" class="nav__link">Categories</a></li>
+          <li class="nav__item"><a href="#about" class="nav__link">About</a></li>
+          <li class="nav__item"><a href="#contact" class="nav__link">Contact</a></li>
+        </ul>
+        <button class="nav__close" id="nav-close" aria-label="Close menu">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="nav__actions">
+        <button class="nav__fav-indicator" id="fav-indicator" aria-label="Show favorites" title="Show favorites">
+          <i class="fa-regular fa-heart"></i>
+          <span class="fav-count" id="fav-count">0</span>
+        </button>
+        <button class="nav__toggle" id="nav-toggle" aria-label="Open menu">
+          <i class="fa-solid fa-bars-staggered"></i>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ==================== HERO ==================== -->
+  <section class="hero" id="home">
+    <div class="hero__bg">
+      <img src="https://images.unsplash.com/photo-1472214103451-9374bd1c798e?q=80&w=1920&auto=format&fit=crop" alt="Scenic landscape" class="hero__bg-img">
+      <div class="hero__overlay"></div>
+    </div>
+    <div class="hero__content container">
+      <p class="hero__eyebrow reveal">
+        <span class="hero__eyebrow-line"></span>
+        A Visual Journey
+        <span class="hero__eyebrow-line"></span>
+      </p>
+      <h1 class="hero__title reveal">
+        Explore the World<br><span class="accent-italic">Through Images</span>
+      </h1>
+      <p class="hero__subtitle reveal">
+        Discover beautiful moments, creative photography, and unforgettable memories
+        captured from every corner of the world.
+      </p>
+      <div class="hero__cta reveal">
+        <a href="#gallery" class="btn btn--primary" id="explore-btn">
+          <span>Explore Gallery</span>
+          <i class="fa-solid fa-arrow-right"></i>
+        </a>
+        <a href="#about" class="btn btn--ghost">
+          <span>Learn More</span>
+        </a>
+      </div>
+      <div class="hero__stats reveal">
+        <div class="hero__stat">
+          <span class="hero__stat-number">500+</span>
+          <span class="hero__stat-label">Photos</span>
+        </div>
+        <div class="hero__stat">
+          <span class="hero__stat-number">6</span>
+          <span class="hero__stat-label">Categories</span>
+        </div>
+        <div class="hero__stat">
+          <span class="hero__stat-number">10K+</span>
+          <span class="hero__stat-label">Admirers</span>
+        </div>
+      </div>
+    </div>
+    <a href="#gallery" class="hero__scroll" aria-label="Scroll to gallery">
+      <span class="hero__scroll-mouse"><span class="hero__scroll-wheel"></span></span>
+      <span class="hero__scroll-text">Scroll</span>
+    </a>
+  </section>
+
+  <!-- ==================== GALLERY SECTION ==================== -->
+  <section class="gallery section" id="gallery">
+    <div class="container">
+      <div class="section__header">
+        <p class="section__eyebrow reveal">Our Collection</p>
+        <h2 class="section__title reveal">The <span class="accent-italic">Gallery</span></h2>
+        <p class="section__subtitle reveal">
+          A curated selection of breathtaking photography across diverse categories.
+          Find the image that speaks to you.
+        </p>
+      </div>
+
+      <!-- Search & Controls -->
+      <div class="gallery__controls reveal" id="categories">
+        <div class="gallery__search">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" id="search-input" class="gallery__search-input" placeholder="Search images by title..." aria-label="Search images by title">
+          <button class="gallery__search-clear" id="search-clear" aria-label="Clear search" title="Clear search">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+        <p class="gallery__count"><span id="gallery-count">0</span> images</p>
+      </div>
+
+      <!-- Filter Buttons -->
+      <div class="gallery__filters reveal" id="filter-buttons">
+        <button class="filter-btn active" data-filter="all">
+          <i class="fa-solid fa-border-all"></i><span>All</span>
+        </button>
+        <button class="filter-btn" data-filter="nature">
+          <i class="fa-solid fa-leaf"></i><span>Nature</span>
+        </button>
+        <button class="filter-btn" data-filter="architecture">
+          <i class="fa-solid fa-building"></i><span>Architecture</span>
+        </button>
+        <button class="filter-btn" data-filter="wildlife">
+          <i class="fa-solid fa-paw"></i><span>Wildlife</span>
+        </button>
+        <button class="filter-btn" data-filter="travel">
+          <i class="fa-solid fa-plane"></i><span>Travel</span>
+        </button>
+        <button class="filter-btn" data-filter="food">
+          <i class="fa-solid fa-utensils"></i><span>Food</span>
+        </button>
+        <button class="filter-btn" data-filter="technology">
+          <i class="fa-solid fa-microchip"></i><span>Technology</span>
+        </button>
+        <button class="filter-btn filter-btn--fav" data-filter="favorites" id="favorites-filter">
+          <i class="fa-solid fa-heart"></i><span>Favorites</span>
+        </button>
+      </div>
+
+      <!-- Gallery Grid -->
+      <div class="gallery__grid" id="gallery-grid">
+        <!-- Cards are rendered by JavaScript -->
+      </div>
+
+      <!-- Empty state -->
+      <div class="gallery__empty" id="gallery-empty">
+        <div class="gallery__empty-icon"><i class="fa-regular fa-image"></i></div>
+        <h3>No images found</h3>
+        <p>Try a different search term or category.</p>
+        <button class="btn btn--primary btn--sm" id="reset-filters">Reset filters</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== ABOUT ==================== -->
+  <section class="about section section--alt" id="about">
+    <div class="container about__container">
+      <div class="about__image-wrap reveal">
+        <div class="about__image-frame">
+          <img src="https://images.unsplash.com/photo-1452587925148-ce544e77e70d?q=80&w=900&auto=format&fit=crop" alt="Photographer holding a camera" class="about__image">
+        </div>
+        <div class="about__badge">
+          <span class="about__badge-number">5+</span>
+          <span class="about__badge-text">Years of<br>Passion</span>
+        </div>
+      </div>
+      <div class="about__content reveal">
+        <p class="section__eyebrow">About Us</p>
+        <h2 class="section__title section__title--left">Capturing Moments,<br><span class="accent-italic">Creating Memories</span></h2>
+        <p class="about__text">
+          SnapGallery is a curated photography portfolio celebrating the beauty of our world.
+          From serene landscapes and majestic wildlife to stunning architecture and delicious
+          culinary art, we believe every moment tells a story worth preserving.
+        </p>
+        <p class="about__text">
+          Our mission is to inspire curiosity and appreciation for the world around us through
+          the lens of creative photography. Each image is handpicked to evoke emotion and wonder.
+        </p>
+        <div class="about__features">
+          <div class="about__feature">
+            <span class="about__feature-icon"><i class="fa-solid fa-camera"></i></span>
+            <div>
+              <h4>Curated Collection</h4>
+              <p>Handpicked high-quality photographs.</p>
+            </div>
+          </div>
+          <div class="about__feature">
+            <span class="about__feature-icon"><i class="fa-solid fa-earth-americas"></i></span>
+            <div>
+              <h4>Global Perspectives</h4>
+              <p>Stories captured from around the world.</p>
+            </div>
+          </div>
+        </div>
+        <a href="#gallery" class="btn btn--primary">View Collection <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CONTACT / NEWSLETTER ==================== -->
+  <section class="contact section" id="contact">
+    <div class="container contact__container">
+      <div class="contact__info reveal">
+        <p class="section__eyebrow">Get in Touch</p>
+        <h2 class="section__title section__title--left">Let's <span class="accent-italic">Connect</span></h2>
+        <p class="contact__text">
+          Have a question, a collaboration idea, or just want to say hello?
+          Drop us a message and we'll get back to you soon.
+        </p>
+        <ul class="contact__details">
+          <li class="contact__detail">
+            <span class="contact__detail-icon"><i class="fa-solid fa-location-dot"></i></span>
+            <span>123 Creative Street, New York, USA</span>
+          </li>
+          <li class="contact__detail">
+            <span class="contact__detail-icon"><i class="fa-solid fa-envelope"></i></span>
+            <span>hello@snapgallery.com</span>
+          </li>
+          <li class="contact__detail">
+            <span class="contact__detail-icon"><i class="fa-solid fa-phone"></i></span>
+            <span>+1 (555) 123-4567</span>
+          </li>
+        </ul>
+        <div class="contact__socials">
+          <a href="https://www.instagram.com" class="social-link" aria-label="Instagram" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-instagram"></i></a>
+          <a href="https://www.pinterest.com" class="social-link" aria-label="Pinterest" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-pinterest-p"></i></a>
+          <a href="https://www.twitter.com" class="social-link" aria-label="X / Twitter" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-x-twitter"></i></a>
+          <a href="https://www.facebook.com" class="social-link" aria-label="Facebook" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-facebook-f"></i></a>
+        </div>
+      </div>
+      <form class="contact__form reveal" id="contact-form" novalidate>
+        <div class="form__group">
+          <label for="name" class="form__label">Your Name</label>
+          <input type="text" id="name" name="name" class="form__input" placeholder="John Doe" required>
+        </div>
+        <div class="form__group">
+          <label for="email" class="form__label">Email Address</label>
+          <input type="email" id="email" name="email" class="form__input" placeholder="john@example.com" required>
+        </div>
+        <div class="form__group form__group--full">
+          <label for="message" class="form__label">Message</label>
+          <textarea id="message" name="message" class="form__input form__textarea" rows="5" placeholder="Tell us what's on your mind..." required></textarea>
+        </div>
+        <button type="submit" class="btn btn--primary btn--full">
+          <span>Send Message</span>
+          <i class="fa-solid fa-paper-plane"></i>
+        </button>
+        <p class="form__status" id="form-status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="footer">
+    <div class="container footer__container">
+      <div class="footer__brand">
+        <a href="#home" class="nav__logo">
+          <span class="nav__logo-icon"><i class="fa-solid fa-camera-retro"></i></span>
+          <span class="nav__logo-text">Snap<span class="accent">Gallery</span></span>
+        </a>
+        <p class="footer__tagline">Capturing the world's beauty, one frame at a time.</p>
+        <div class="footer__socials">
+          <a href="https://www.instagram.com" class="social-link" aria-label="Instagram" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-instagram"></i></a>
+          <a href="https://www.pinterest.com" class="social-link" aria-label="Pinterest" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-pinterest-p"></i></a>
+          <a href="https://www.twitter.com" class="social-link" aria-label="X / Twitter" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-x-twitter"></i></a>
+          <a href="https://www.facebook.com" class="social-link" aria-label="Facebook" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-facebook-f"></i></a>
+        </div>
+      </div>
+      <div class="footer__links">
+        <h4 class="footer__heading">Quick Links</h4>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer__links">
+        <h4 class="footer__heading">Categories</h4>
+        <ul>
+          <li><a href="#gallery" data-footer-filter="nature">Nature</a></li>
+          <li><a href="#gallery" data-footer-filter="architecture">Architecture</a></li>
+          <li><a href="#gallery" data-footer-filter="travel">Travel</a></li>
+          <li><a href="#gallery" data-footer-filter="wildlife">Wildlife</a></li>
+        </ul>
+      </div>
+      <div class="footer__links">
+        <h4 class="footer__heading">Newsletter</h4>
+        <p class="footer__newsletter-text">Get fresh photos and stories in your inbox.</p>
+        <form class="footer__newsletter" id="newsletter-form">
+          <input type="email" class="footer__newsletter-input" placeholder="Your email" aria-label="Email for newsletter" required>
+          <button type="submit" class="footer__newsletter-btn" aria-label="Subscribe">
+            <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </form>
+        <p class="form__status form__status--small" id="newsletter-status" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <div class="container footer__bottom-inner">
+        <p>&copy; <span id="current-year"></span> SnapGallery. All rights reserved.</p>
+        <p class="footer__credit">Crafted with <i class="fa-solid fa-heart accent"></i> for photography lovers.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== LIGHTBOX MODAL ==================== -->
+  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="Image viewer">
+    <div class="lightbox__backdrop" id="lightbox-backdrop"></div>
+    <div class="lightbox__dialog">
+      <div class="lightbox__topbar">
+        <div class="lightbox__counter" id="lightbox-counter">1 / 24</div>
+        <div class="lightbox__actions">
+          <button class="lightbox__btn" id="lightbox-fav" aria-label="Favorite this image" title="Favorite">
+            <i class="fa-regular fa-heart"></i>
+          </button>
+          <button class="lightbox__btn" id="lightbox-download" aria-label="Download image" title="Download">
+            <i class="fa-solid fa-download"></i>
+          </button>
+          <button class="lightbox__btn lightbox__btn--close" id="lightbox-close" aria-label="Close lightbox" title="Close (Esc)">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="lightbox__stage">
+        <button class="lightbox__nav lightbox__nav--prev" id="lightbox-prev" aria-label="Previous image">
+          <i class="fa-solid fa-chevron-left"></i>
+        </button>
+
+        <figure class="lightbox__figure">
+          <div class="lightbox__media">
+            <div class="lightbox__loader" id="lightbox-loader">
+              <span class="spinner"></span>
+            </div>
+            <img src="" alt="" class="lightbox__image" id="lightbox-image">
+          </div>
+          <figcaption class="lightbox__caption">
+            <p class="lightbox__category" id="lightbox-category"></p>
+            <h3 class="lightbox__title" id="lightbox-title"></h3>
+            <p class="lightbox__description" id="lightbox-description"></p>
+          </figcaption>
+        </figure>
+
+        <button class="lightbox__nav lightbox__nav--next" id="lightbox-next" aria-label="Next image">
+          <i class="fa-solid fa-chevron-right"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== BACK TO TOP ==================== -->
+  <button class="back-to-top" id="back-to-top" aria-label="Back to top" title="Back to top">
+    <i class="fa-solid fa-arrow-up"></i>
+  </button>
+
+  <!-- Scripts -->
+  <script src="js/script.js"></script>
+</body>
+</html>
